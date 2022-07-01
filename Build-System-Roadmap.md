@@ -9,13 +9,13 @@
   * Implement community repositories gallery of top popular repos by categories
   * Implement a search function so that a user can find a community repository with the required software.
   * Collecting basic metrics so that a user can measure his repository popularity
-  *Add a rating system so that other users can up-vote/star a community repository.
+  * Add a rating system so that other users can up-vote/star a community repository.
 * Infrastructure metrics collecting and alerting are implemented
 * Allow community members to sign in to the Build System
 * Implement community organizations support: a user can create an own organization/SIG and invite other users to participate.
 * Implement community repositories support
   * Making possible sharing write access with other organization members.
-*Implement an abuse reporting mechanism
+* Implement an abuse reporting mechanism
 
 ### Milestone 3: Extending 
 * Maintain additional distributives: CentOS Stream, EPEL, Fedora
