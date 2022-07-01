@@ -13,7 +13,7 @@
 * Infrastructure metrics collecting and alerting are implemented
 * Allow community members to sign in to the Build System
 * Implement community organizations support: a user can create an own organization/SIG and invite other users to participate.
-*Implement community repositories support
+* Implement community repositories support
   * Making possible sharing write access with other organization members.
 *Implement an abuse reporting mechanism
 
