@@ -101,6 +101,7 @@ Click on the product number to see a list of products. You can click on a produc
 
 There is one more available window - roles.
 
+<img align="center" src="https://github.com/AlmaLinux/build-system/blob/master/images/auth-guide-teams-roles.png">
 
 There are several types of roles:
 * Сontributor - default role for a team user. A contributor can release new packages to this product or sign them.
@@ -116,6 +117,7 @@ There are several types of roles:
 ### Creating a team
 Click on the **New** button to create a new team, fill in your team's name and you are good to go.
 
+<img align="center" src="https://github.com/AlmaLinux/build-system/blob/master/images/auth-guide-create-team.png">
 
 ### Products 
 There are two options in the Product section: Product Feed and New product.
