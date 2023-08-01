@@ -3,25 +3,13 @@
 AlmaLinux Build System is a project designed to automate the processes of building packages and distribution. The pipeline was developed to build, test, sign and release packages. AlmaLinux Build System was created with the purpose to make these processes easier, faster, and to manage these processes more effectively.
 AlmaLinux Build System supports community repositories and SBOM integration into the pipeline is in the process. 
 
-## AlmaLinux Build System's Components
-
-<img align="center" src="https://github.com/AlmaLinux/build-system/blob/master/images/Build-System-Diagram.jpg">
-
-AlmaLinux Build System consists of the following components:
-* [**Build System's Master Service**](https://github.com/AlmaLinux/build-system) interacts via [API](https://github.com/AlmaLinux/albs-web-server) interface with UI and CLI tools. 
-* [**Build Node**](https://github.com/AlmaLinux/albs-node) sends requests to the Master Service and receives Build Tasks to build packages. After being built these packages are kept as artifacts at the [**Artifact Storage**]((https://build.almalinux.org/pulp/content/builds/AlmaLinux-8-x86_64-22-br/)). 
-* [**Build System's Master Service**](https://github.com/AlmaLinux/albs-web-server) interacts via [API](https://github.com/AlmaLinux/albs-web-server) interface with UI and CLI tools.
-* [**Build Node**](https://github.com/AlmaLinux/albs-node) sends requests to the Master Service and receives Build Tasks to build packages. After being built these packages are kept as artifacts at the [**Artifact Storage**]((https://build.almalinux.org/pulp/content/builds/AlmaLinux-8-x86_64-22-br/)).
-* [**Test System**](https://github.com/AlmaLinux/alts) sends a request and receives Test Tasks (builds) to test built packages from Artefact Storage. Test System test packages via Test Nodes (eg. Docker or OpenNebula with different architectures) and send test artifacts or test logs and reports back to Artifact Storage.
-* [**Sign Server**](https://github.com/AlmaLinux/albs-sign-node) sends a request and receives sign tasks to sign packages with our PGP key. It takes unsigned packages from Artifact Storage and puts them back signed.
-* **Release System** sends a request and receives release tasks to upload signed packages to public repositories.
-* [**Git Server**](git.almalinux.org) sends updates via API to Master Service. It does it with the help of two services: [gitea-listener](https://github.com/AlmaLinux/gitea-listener) and git-cacher.
+You can find more information about AlmaLinux Build System and each component in the [AlmaLinux Build System project](https://github.com/AlmaLinux/build-system#about-the-almalinux-build-system).
 
 ## Build System Overview
 
-One can log in to AlmaLinux Build System via their GitHub account. 
+To begin with, please, see the [Unauthorized-User Guide](https://github.com/AlmaLinux/build-system/wiki/AlmaLinux-Build-System-Guide-for-Authorised-Users). It contains general information that can also be helpful. 
 
-Once you log in, you'll see the Build Feed and the sidebar menu.
+AlmaLinux Build System uses GitHub for authorization. Once you log in, you'll see the Build Feed and the sidebar menu.
 
 <img align="center" src="https://github.com/AlmaLinux/build-system/blob/master/images/auth-guide-build-feed.png">
 
@@ -66,7 +54,7 @@ To build modules, go to the **New Build** option and fill in the necessary field
 
 <img align="center" src="https://github.com/AlmaLinux/build-system/blob/master/images/auth-guide-build-modules.png">
 
-## Build logs 
+## Build and Test logs
 There are two ways you can open the build and test logs:
 * Click on the *status circle* 
 * Click on the *build status* after going to the platform in **Details**
