@@ -1,9 +1,9 @@
 Welcome to AlmaLinux Build System Wiki! 
 
 ### About
-[AlmaLinux](https://almalinux.org/) is an Open Source project and 1:1 binary compatible with RHEL. This project is governed and driven by the community. 
+[AlmaLinux OS](https://almalinux.org/) is an Open Source project and ABI compatible with RHEL®. This project is governed and driven by the community. 
 
-[AlmaLinux Build System](https://build.almalinux.org/) is a project designed to automate the processes of building distribution and packages, testing packages, signing packages, and releasing them to the public repositories.
+[AlmaLinux Build System](https://build.almalinux.org/) is a project designed to automate the processes of building distribution and packages, testing packages, signing packages, and releasing them to public repositories.
 
 The Wiki helps to find additional documentation, learn how to does the Build System work and how to use it.
 
