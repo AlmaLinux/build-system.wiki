@@ -1,20 +1,24 @@
+| 💡 | Experience Level  | ⭐⭐⭐☆☆ |
+|--- | --------- | --------|
+| 📆 | Last modified | 2023-08-21 |
+| 🔧 |Tested by <br> ↳ version | platform | date |   ↳ 9.1 \| x86_64 \| 2023-04-21 | 
+
 ## About
 
-This guide describes how to deploy AlmaLinux Build System locally and on a remote machine.
-
-At least basic knowledge of docker and its usage is required to follow this guide and perform some steps - read more about [docker](https://docs.docker.com) usage.
+This guide details how to deploy the AlmaLinux Build System locally and remotely. While a basic understanding of build processes and tools such as Ansible, Docker, or Python’s PIP is needed for successful deployment, we still encourage everyone interested to give it a try, as we aim for maximum accessibility. Developers and users of any level are invited to review and share feedback to help us improve this guide for everyone.
 
 ## Prerequisites
 
-* System requirements:
+* **System requirements:**
     * RAM: 8GB is a minimum, but 16 GB is more recommended 
-* Ansible version is 2.10 or newer
-* Ansible community.docker collection
-* Docker
-* Docker compose V2
-* Python3
-* PyJWT==2.7.0
-* requests==2.25.1
+* **Software:** 
+    * Ansible version is 2.10 or newer
+    * Ansible community.docker collection
+    * Docker
+    * Docker compose V2
+    * Python3
+    * PyJWT==2.7.0
+    * requests==2.25.1
 
 ### OAuth App
 
@@ -35,6 +39,15 @@ To get them you need to create an OAuth App in Github:
 * Click Register application.
 * When the app is registered, you will see your Client ID and Client Secret. Note them down, but keep them secure. You will need this data to deploy steps.
 
+### `immudb` tokens
+
+`immudb` tokens will be needed to deploy AlmaLinux Build System in the next steps. You can use the default ones or create your own via [immudb-wrapper](https://github.com/AlmaLinux/immudb-wrapper) or [immuadmin](https://docs.immudb.io/master/connecting/clitools.html#immuadmin) tool.
+* immudb_username: <immudb username> # Use the default username **immudb** or created one
+* immudb_password: <immudb password> # For the default user use the default password **immudb**, for created user - created pasword
+* immudb_database: <immudb database name> # Use the default database name **defaultdb** or created one
+* immudb_address: <url in format `host:port` of immudb instance, default port is 3322>
+* immudb_public_key_file: <path of the public key to use>
+
 ## Deploying AlmaLinux Build System
 
 :exclamation: **Please, note, that if you are planning to contribute code, the following steps differ a little. Check the [Contribute](#contribute) part for more details.**
@@ -48,31 +61,41 @@ To get them you need to create an OAuth App in Github:
    ```
    cd albs-deploy
    ``` 
-   
-3. **This step depends on how you are deploying AlmaLinux Build System - on a local or on a remote machine**
+3. Use your favorite text editor to create a file named `vars.yml` in this directory:
+   ```bash
+   vi var.yml
+   ```   
+4. Add a set of parameters into the `vars.yml` file:
+  ⚠️ **This step depends on how you are deploying AlmaLinux Build System - on a local or on a remote machine**
    #### Deploying on a local machine 
-     3a. Use your favorite text editor to create a file named `vars.yml` in this directory and add a set of parameters. You can add only the necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository to find more parameters.
+     3a. You can add only the necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository to find more parameters:
      ```bash
      github_client: <GitHub OAuth App client id>
-     github_client_secret: <GitHub OAuth App client secret>
-     cas_api_key: '' # If you have a CAS signer token, you can write it in this parameter. Otherwise, leave it empty ''.
-     cas_signer_id: '' # If you have a CAS signer email, you can write it in this parameter. Otherwise, leave it empty ''.
+     github_client_secret: <GitHub OAuth App client secret>]
      frontend_baseurl: http://<Preferred hostname or IP address>:8080
+     # :exclamation: Next parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted). If you don't need notarization, just leave them empty as '': example _immudb_username: ''_.
+     immudb_username: <immudb username to be used>
+     immudb_password: <immudb password to be used>
+     immudb_database: <immudb database name to be used>
+     immudb_address: <url in format `host:port` of immudb instance, the default port is 3322>
+     immudb_public_key_file: <path of the public key to use>
      ```
-     :exclamation: `cas_api_key` and `cas_signer_id` parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted).
    
    #### Deploying on a remote machine
-     3b. Use your favorite text editor to create a file named `vars.yml` in this directory and add a set of parameters. You can only necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository for more parameters.
+     3b. You can add only the necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository to find more parameters:
      ```bash
      github_client: <GitHub OAuth App client id>
-     github_client_secret: <GitHub OAuth App client secret>
-     cas_api_key: '' # If you have a CAS signer token, you can write it in this parameter. Otherwise, leave it empty ''.
-     cas_signer_id: '' # If you have CAS signer email, you can write it in this parameter. Otherwise, leave it empty ''.
+     github_client_secret: <GitHub OAuth App client secret>]
      frontend_baseurl: http://<Preferred hostname or IP address>:8080 # it should contain IP address of the remote machine
      albs_address: <remote machine IP address>
      use_local_connection: false
+     # :exclamation: Next parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted). If you don't need notarization, just leave them empty as '': example _immudb_username: ''_.
+     immudb_username: <immudb username to be used>
+     immudb_password: <immudb password to be used>
+     immudb_database: <immudb database name to be used>
+     immudb_address: <url in format `host:port` of immudb instance, the default port is 3322>
+     immudb_public_key_file: <path of the public key to use>
      ```
-     :exclamation: `cas_api_key` and `cas_signer_id` parameters are needed for notarization. Without these parameters build will not be notarized (trusted).
 
 4. Now install ansible plugins and run the deployment. Please, note, that deployment of the AlmaLinux Build System for the first time can take up to several hours.
    ```
@@ -81,26 +104,9 @@ To get them you need to create an OAuth App in Github:
    ```
    :information_source: The `ansible playbook` command requires a sudo password. If a sudo password is enabled for your user, you can add the `--ask-become-pass` flag to ask for it.
 
-5. To use AlmaLinux Build System navigate to _http://localhost:8080_ in the browser. You will find yourself in an unauthorized-user view of the AlmaLinux Build System. After the first deployment, it won't have any builds or other data.
-   
-   ![image](https://github.com/AlmaLinux/build-system/assets/87830789/c9b3fdbe-468c-42a2-937d-1aedb10e9455)
+5. For the next steps, please, check the [Usage of AlmaLinux Build System]() part.
 
-   
-6. Click login in the side menu on the left. AlmaLinux Build System uses authorization via GitHub, so you'll need to enter your GitHub credentials. 
-   
-   :information_source: This is where your Client ID and Client Secret are needed, if you added them wrong, you will not be redirected back to AlmaLinux Build System after authorization.
-
-7. After authorization,  you have to provide your user with the necessary rights to use AlmaLinux Build System. Run the following command on the machine you are using to deploy:
-   ```
-   docker exec -it albs_web_server_1 bash -c 'env/bin/python3 scripts/manage_users.py --email <user-email> --team AlmaLinux_team --superuser --verify'
-   ```
-9. Check the [AlmaLinux Build System Guide](/AlmaLinux/build-system/wiki/AlmaLinux-Build-System-Guide-for-Authorised-Users) to learn how to use AlmaLinux Build System. 
-
-10. Don't forget to clean up your docker environment after usage.
-    
-    :information_source: If you want to have a completely clean Build System with the new deployment, clean both the docker containers used for deployment and the `albs-deploy` directory.
-
-## Contribute 
+## Deploy for Contribute Purposes
 
 :information_source: If you want to contribute- check the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal) repository, [Contribution Guide](https://github.com/AlmaLinux/build-system/wiki/AlmaLinux-Build-System-Contribution-Guide) and [SIG/Build System Wiki Page](https://wiki.almalinux.org/sigs/Build-System.html) for _help wanter_ and other details.
 
@@ -115,16 +121,24 @@ If you are deploying AlmaLinux Build System to contribute code, please, check th
    ```
    cd albs-deploy
    ``` 
-   
-3. Use your favorite text editor to create a file named `vars.yml` in this directory and add a set of parameters. You can only necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository for more parameters.
+3. Use your favorite text editor to create a file named `vars.yml` in this directory:
    ```bash
-   github_client: <GitHub OAuth App client id>
-   github_client_secret: <GitHub OAuth App client secret>
-   cas_api_key: '' # If you have a CAS signer token, you can write it in this parameter. Otherwise, leave it empty ''.
-   cas_signer_id: '' # If you have a CAS signer email, you can write it in this parameter. Otherwise, leave it empty ''.
-   frontend_baseurl: http://<Preferred hostname or IP address>:8080 
-   ```
-   :exclamation: `cas_api_key` and `cas_signer_id` parameters are needed for notarization. Without these parameters build will not be notarized (trusted).
+   vi var.yml
+   ```    
+4. You can add only the necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository to find more parameters:
+     ```bash
+     github_client: <GitHub OAuth App client id>
+     github_client_secret: <GitHub OAuth App client secret>]
+     frontend_baseurl: http://<Preferred hostname or IP address>:8080 # it should contain IP address of local or remote machine
+     albs_address: <remote machine IP address> # this parameter is for deploying on a remote machine
+     use_local_connection: false # this parameter is for deploying on a remote machine
+     # :exclamation: Next parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted). If you don't need notarization, just leave them empty as '': example _immudb_username: ''_.
+     immudb_username: <immudb username to be used>
+     immudb_password: <immudb password to be used>
+     immudb_database: <immudb database name to be used>
+     immudb_address: <url in format `host:port` of immudb instance, the default port is 3322>
+     immudb_public_key_file: <path of the public key to use>
+     ```
 
    Also, repositories are being overwritten with each deployment. If you want to keep your changes, you need to add the following parameters:
    ```bash
@@ -133,7 +147,7 @@ If you are deploying AlmaLinux Build System to contribute code, please, check th
    local_volumes_root: '' # folder with mounts for docker containers; can be empty if you clone sources from GitHub
    ```
 
-4. Now install ansible plugins and run the deployment
+5. Now install ansible plugins and run the deployment
    ```
    ansible-galaxy install -r requirements.yml
    ansible-playbook -i inventories/one_vm -vv -u <user> -e "@vars.yml" playbooks/albs_on_one_vm.yml
@@ -141,9 +155,30 @@ If you are deploying AlmaLinux Build System to contribute code, please, check th
    :information_source: 
    As the `ansible playbook` command requires a sudo password, you can use the `--ask-become-pass` flag to ask for it.
 
-5. For the next steps, please, check the [deployment on local/remote machines](#Deploying-AlmaLinux-Build-System-locally) part as the steps are similar.
+6. For the next steps, please, check the [Usage of AlmaLinux Build System]() part.
+
+## Usage of AlmaLinux Build System
+
+1. To use AlmaLinux Build System navigate to _http://localhost:8080_ in the browser. You will find yourself in an unauthorized-user view of the AlmaLinux Build System. After the first deployment, it won't have any builds or other data.
    
-## Getting Help
+   ![image](https://github.com/AlmaLinux/build-system/assets/87830789/c9b3fdbe-468c-42a2-937d-1aedb10e9455)
+
+   
+2. Click login in the side menu on the left. AlmaLinux Build System uses authorization via GitHub, so you'll need to enter your GitHub credentials. 
+   
+   :information_source: This is where your Client ID and Client Secret are needed, if you added them wrong, you will not be redirected back to AlmaLinux Build System after authorization.
+
+3. After authorization,  you have to provide your user with the necessary rights to use AlmaLinux Build System. Run the following command on the machine you are using to deploy:
+   ```
+   docker exec -it albs_web_server_1 bash -c 'env/bin/python3 scripts/manage_users.py --email <user-email> --team AlmaLinux_team --superuser --verify'
+   ```
+4. Check the [AlmaLinux Build System Guide](/AlmaLinux/build-system/wiki/AlmaLinux-Build-System-Guide-for-Authorised-Users) to learn how to use AlmaLinux Build System. 
+
+5. Don't forget to clean up your docker environment after usage.
+    
+    :information_source: If you want to have a completely clean Build System with the new deployment, clean both the docker containers used for deployment and the `albs-deploy` directory.
+
+## Troubleshooting and Getting Help
 
 * Run the `ansible-galaxy collection install ansible.posix` if you encounter the following error during the deployment: 
    ```
