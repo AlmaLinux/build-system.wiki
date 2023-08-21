@@ -1,7 +1,6 @@
 | 💡 | Experience Level  | ⭐⭐⭐☆☆ |
 |--- | --------- | --------|
 | 📆 | Last modified | 2023-08-21 |
-| 🔧 |Tested by <br> ↳ version | platform | date |   ↳ 9.1 \| x86_64 \| 2023-04-21 | 
 
 ## About
 
@@ -73,7 +72,7 @@ To get them you need to create an OAuth App in Github:
      github_client: <GitHub OAuth App client id>
      github_client_secret: <GitHub OAuth App client secret>]
      frontend_baseurl: http://<Preferred hostname or IP address>:8080
-     # :exclamation: Next parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted). If you don't need notarization, just leave them empty as '': example _immudb_username: ''_.
+     # Next parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted). If you don't need notarization, just leave them empty as '': example _immudb_username: ''_.
      immudb_username: <immudb username to be used>
      immudb_password: <immudb password to be used>
      immudb_database: <immudb database name to be used>
@@ -89,7 +88,7 @@ To get them you need to create an OAuth App in Github:
      frontend_baseurl: http://<Preferred hostname or IP address>:8080 # it should contain IP address of the remote machine
      albs_address: <remote machine IP address>
      use_local_connection: false
-     # :exclamation: Next parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted). If you don't need notarization, just leave them empty as '': example _immudb_username: ''_.
+     # Next parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted). If you don't need notarization, just leave them empty as '': example _immudb_username: ''_.
      immudb_username: <immudb username to be used>
      immudb_password: <immudb password to be used>
      immudb_database: <immudb database name to be used>
@@ -97,14 +96,14 @@ To get them you need to create an OAuth App in Github:
      immudb_public_key_file: <path of the public key to use>
      ```
 
-4. Now install ansible plugins and run the deployment. Please, note, that deployment of the AlmaLinux Build System for the first time can take up to several hours.
+5. Now install ansible plugins and run the deployment. Please, note, that deployment of the AlmaLinux Build System for the first time can take up to several hours.
    ```
    ansible-galaxy install -r requirements.yml
    ansible-playbook -i inventories/one_vm -vv -u <user> -e "@vars.yml" playbooks/albs_on_one_vm.yml
    ```
    :information_source: The `ansible playbook` command requires a sudo password. If a sudo password is enabled for your user, you can add the `--ask-become-pass` flag to ask for it.
 
-5. For the next steps, please, check the [Usage of AlmaLinux Build System]() part.
+6. For the next steps, please, check the [Usage of AlmaLinux Build System](https://github.com/AlmaLinux/build-system/wiki/Deploy-on-local-and-remote-machines#usage-of-almalinux-build-system) part.
 
 ## Deploy for Contribute Purposes
 
@@ -132,7 +131,7 @@ If you are deploying AlmaLinux Build System to contribute code, please, check th
      frontend_baseurl: http://<Preferred hostname or IP address>:8080 # it should contain IP address of local or remote machine
      albs_address: <remote machine IP address> # this parameter is for deploying on a remote machine
      use_local_connection: false # this parameter is for deploying on a remote machine
-     # :exclamation: Next parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted). If you don't need notarization, just leave them empty as '': example _immudb_username: ''_.
+     # Next parameters are needed for notarization. Without these parameters, a build will not be notarized (trusted). If you don't need notarization, just leave them empty as '': example _immudb_username: ''_.
      immudb_username: <immudb username to be used>
      immudb_password: <immudb password to be used>
      immudb_database: <immudb database name to be used>
@@ -155,14 +154,13 @@ If you are deploying AlmaLinux Build System to contribute code, please, check th
    :information_source: 
    As the `ansible playbook` command requires a sudo password, you can use the `--ask-become-pass` flag to ask for it.
 
-6. For the next steps, please, check the [Usage of AlmaLinux Build System]() part.
+6. For the next steps, please, check the [Usage of AlmaLinux Build System](https://github.com/AlmaLinux/build-system/wiki/Deploy-on-local-and-remote-machines#usage-of-almalinux-build-system) part.
 
 ## Usage of AlmaLinux Build System
 
 1. To use AlmaLinux Build System navigate to _http://localhost:8080_ in the browser. You will find yourself in an unauthorized-user view of the AlmaLinux Build System. After the first deployment, it won't have any builds or other data.
    
    ![image](https://github.com/AlmaLinux/build-system/assets/87830789/c9b3fdbe-468c-42a2-937d-1aedb10e9455)
-
    
 2. Click login in the side menu on the left. AlmaLinux Build System uses authorization via GitHub, so you'll need to enter your GitHub credentials. 
    
