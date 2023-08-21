@@ -41,11 +41,11 @@ To get them you need to create an OAuth App in Github:
 ### `immudb` tokens
 
 `immudb` tokens will be needed to deploy AlmaLinux Build System in the next steps. You can use the default ones or create your own via [immudb-wrapper](https://github.com/AlmaLinux/immudb-wrapper) or [immuadmin](https://docs.immudb.io/master/connecting/clitools.html#immuadmin) tool.
-* immudb_username: <immudb username> # Use the default username **immudb** or created one
-* immudb_password: <immudb password> # For the default user use the default password **immudb**, for created user - created pasword
-* immudb_database: <immudb database name> # Use the default database name **defaultdb** or created one
-* immudb_address: <url in format `host:port` of immudb instance, default port is 3322>
-* immudb_public_key_file: <path of the public key to use>
+* immudb_username - Use the default username **immudb** or created one
+* immudb_password - For the default user use the default password **immudb**, for created user - created pasword
+* immudb_database - Use the default database name **defaultdb** or created one
+* immudb_address - url in format `host:port` of immudb instance, the default port is 3322
+* immudb_public_key_file - path of the public key to use
 
 ## Deploying AlmaLinux Build System
 
@@ -61,14 +61,18 @@ To get them you need to create an OAuth App in Github:
    cd albs-deploy
    ``` 
 3. Use your favorite text editor to create a file named `vars.yml` in this directory:
-   ```bash
+   ```
    vi var.yml
    ```   
 4. Add a set of parameters into the `vars.yml` file:
-  ⚠️ **This step depends on how you are deploying AlmaLinux Build System - on a local or on a remote machine**
-   #### Deploying on a local machine 
-     3a. You can add only the necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository to find more parameters:
-     ```bash
+
+     ⚠️ **This step depends on how you are deploying AlmaLinux Build System - on a local or on a remote machine**
+
+     #### 4a Deploying on a local machine 
+
+     You can add only the necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository to find more parameters:
+ 
+     ```
      github_client: <GitHub OAuth App client id>
      github_client_secret: <GitHub OAuth App client secret>]
      frontend_baseurl: http://<Preferred hostname or IP address>:8080
@@ -80,9 +84,11 @@ To get them you need to create an OAuth App in Github:
      immudb_public_key_file: <path of the public key to use>
      ```
    
-   #### Deploying on a remote machine
-     3b. You can add only the necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository to find more parameters:
-     ```bash
+     #### 4b Deploying on a remote machine
+
+     You can add only the necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository to find more parameters:
+      
+     ```
      github_client: <GitHub OAuth App client id>
      github_client_secret: <GitHub OAuth App client secret>]
      frontend_baseurl: http://<Preferred hostname or IP address>:8080 # it should contain IP address of the remote machine
@@ -96,18 +102,32 @@ To get them you need to create an OAuth App in Github:
      immudb_public_key_file: <path of the public key to use>
      ```
 
-5. Now install ansible plugins and run the deployment. Please, note, that deployment of the AlmaLinux Build System for the first time can take up to several hours.
+5. Now install ansible plugins:
    ```
    ansible-galaxy install -r requirements.yml
+   ```
+  
+   During this step, according to [requirements.yml](https://github.com/AlmaLinux/albs-deploy/blob/master/requirements.yml) a galaxy roles and galaxy collection will be installed:
+   
+   ```
+   Starting galaxy role install process
+   - downloading role 'fail2ban', owned by ezamriy
+   - downloading role from https://github.com/ezamriy/ansible-role-fail2ban/archive/v0.1.0.tar.gz
+   - extracting ezamriy.fail2ban to /home/sonia/albs-deploy/roles/ezamriy.fail2ban
+   - ezamriy.fail2ban (v0.1.0) was installed successfully
+   Starting galaxy collection install process
+   ```
+6. Run the deployment. Please, note, that deployment of the AlmaLinux Build System for the first time can take up to several hours. 
+   ```
    ansible-playbook -i inventories/one_vm -vv -u <user> -e "@vars.yml" playbooks/albs_on_one_vm.yml
    ```
-   :information_source: The `ansible playbook` command requires a sudo password. If a sudo password is enabled for your user, you can add the `--ask-become-pass` flag to ask for it.
+   📃 The `ansible playbook` command requires a sudo password. If a sudo password is enabled for your user, you can add the `--ask-become-pass` flag to ask for it.
 
-6. For the next steps, please, check the [Usage of AlmaLinux Build System](https://github.com/AlmaLinux/build-system/wiki/Deploy-on-local-and-remote-machines#usage-of-almalinux-build-system) part.
+7. For the next steps, please, check the [Usage of AlmaLinux Build System](https://github.com/AlmaLinux/build-system/wiki/Deploy-on-local-and-remote-machines#usage-of-almalinux-build-system) part.
 
 ## Deploy for Contribute Purposes
 
-:information_source: If you want to contribute- check the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal) repository, [Contribution Guide](https://github.com/AlmaLinux/build-system/wiki/AlmaLinux-Build-System-Contribution-Guide) and [SIG/Build System Wiki Page](https://wiki.almalinux.org/sigs/Build-System.html) for _help wanter_ and other details.
+📃 If you want to contribute - check the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal) repository, [Contribution Guide](https://github.com/AlmaLinux/build-system/wiki/AlmaLinux-Build-System-Contribution-Guide) and [SIG/Build System Wiki Page](https://wiki.almalinux.org/sigs/Build-System.html) for _help wanter_ and other details.
 
 If you are deploying AlmaLinux Build System to contribute code, please, check the following steps as they differ from deployment for local/remote machine usage.
     
@@ -121,11 +141,11 @@ If you are deploying AlmaLinux Build System to contribute code, please, check th
    cd albs-deploy
    ``` 
 3. Use your favorite text editor to create a file named `vars.yml` in this directory:
-   ```bash
+   ```
    vi var.yml
    ```    
 4. You can add only the necessary default set of parameters or see the [albs-deploy](https://github.com/AlmaLinux/albs-deploy-internal/tree/master#what-else-vars-exist) repository to find more parameters:
-     ```bash
+     ```
      github_client: <GitHub OAuth App client id>
      github_client_secret: <GitHub OAuth App client secret>]
      frontend_baseurl: http://<Preferred hostname or IP address>:8080 # it should contain IP address of local or remote machine
@@ -140,21 +160,33 @@ If you are deploying AlmaLinux Build System to contribute code, please, check th
      ```
 
    Also, repositories are being overwritten with each deployment. If you want to keep your changes, you need to add the following parameters:
-   ```bash
+   ```
    use_already_cloned_repos: true
    local_sources_root: '' # folder with cloned repositories; can be empty if you clone sources from GitHub
    local_volumes_root: '' # folder with mounts for docker containers; can be empty if you clone sources from GitHub
    ```
 
-5. Now install ansible plugins and run the deployment
+5. Now install ansible plugins:
    ```
    ansible-galaxy install -r requirements.yml
+   ```
+   During this step, according to [requirements.yml](https://github.com/AlmaLinux/albs-deploy/blob/master/requirements.yml) a galaxy roles and galaxy collection will be installed:
+
+   ```
+   Starting galaxy role install process
+   - downloading role 'fail2ban', owned by ezamriy
+   - downloading role from https://github.com/ezamriy/ansible-role-fail2ban/archive/v0.1.0.tar.gz
+   - extracting ezamriy.fail2ban to /home/sonia/albs-deploy/roles/ezamriy.fail2ban
+   - ezamriy.fail2ban (v0.1.0) was installed successfully
+   Starting galaxy collection install process
+   ```
+6. Run the deployment. Please, note, that deployment of the AlmaLinux Build System for the first time can take up to several hours. 
+   ```
    ansible-playbook -i inventories/one_vm -vv -u <user> -e "@vars.yml" playbooks/albs_on_one_vm.yml
    ```
-   :information_source: 
-   As the `ansible playbook` command requires a sudo password, you can use the `--ask-become-pass` flag to ask for it.
+   📃 The `ansible playbook` command requires a sudo password. If a sudo password is enabled for your user, you can add the `--ask-become-pass` flag to ask for it.
 
-6. For the next steps, please, check the [Usage of AlmaLinux Build System](https://github.com/AlmaLinux/build-system/wiki/Deploy-on-local-and-remote-machines#usage-of-almalinux-build-system) part.
+7. For the next steps, please, check the [Usage of AlmaLinux Build System](https://github.com/AlmaLinux/build-system/wiki/Deploy-on-local-and-remote-machines#usage-of-almalinux-build-system) part.
 
 ## Usage of AlmaLinux Build System
 
@@ -164,7 +196,7 @@ If you are deploying AlmaLinux Build System to contribute code, please, check th
    
 2. Click login in the side menu on the left. AlmaLinux Build System uses authorization via GitHub, so you'll need to enter your GitHub credentials. 
    
-   :information_source: This is where your Client ID and Client Secret are needed, if you added them wrong, you will not be redirected back to AlmaLinux Build System after authorization.
+   📃  This is where your Client ID and Client Secret are needed, if you added them wrong, you will not be redirected back to AlmaLinux Build System after authorization.
 
 3. After authorization,  you have to provide your user with the necessary rights to use AlmaLinux Build System. Run the following command on the machine you are using to deploy:
    ```
@@ -174,7 +206,7 @@ If you are deploying AlmaLinux Build System to contribute code, please, check th
 
 5. Don't forget to clean up your docker environment after usage.
     
-    :information_source: If you want to have a completely clean Build System with the new deployment, clean both the docker containers used for deployment and the `albs-deploy` directory.
+    📃 If you want to have a completely clean Build System with the new deployment, clean both the docker containers used for deployment and the `albs-deploy` directory.
 
 ## Troubleshooting and Getting Help
 
