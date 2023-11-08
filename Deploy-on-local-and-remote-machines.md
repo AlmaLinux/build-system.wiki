@@ -18,6 +18,10 @@ This guide details how to deploy the AlmaLinux Build System locally and remotely
     * Python3
     * PyJWT==2.7.0
     * requests==2.25.1
+* **Service account:**
+    * name: albs
+    * sudo: yes (NOPASSWD)
+    * groups: wheel, docker
 
 ### OAuth App
 
