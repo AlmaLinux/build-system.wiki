@@ -22,6 +22,8 @@ This guide details how to deploy the AlmaLinux Build System locally and remotely
     * name: albs
     * sudo: yes (NOPASSWD)
     * groups: wheel, docker
+* **Other:**
+    * Pre generated key pair for Immudb to use (if notarization is needed)
 
 ### OAuth App
 
