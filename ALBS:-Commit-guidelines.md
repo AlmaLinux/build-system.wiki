@@ -48,14 +48,13 @@ Ideally, every commit message should look like this, but we try to be flexible e
 
 #### Summary
 
-`Short (72 chars or less) summary (#30)`
+`Commit Title (72 chars or less summary)`
 
-* `Short (72 chars or less) summary`
-  * Keep it meaningful in a short way. Remeber that you can add more details later.
+* `Commit Summary (72 chars or less per line)`
+  * Keep it meaningful in a short way. Remember that you can add more details later.
   * Using the imperative or simple past tenses is acceptable, but please be consistent.
-* `(#123)`
+* `Fixes: https://github.com/AlmaLinux/build-system/issues/80` or `Resolves: AlmaLinux/build-system/issues/80`
   * It's optional, and can be used only when the commit message is short enough to fit in 72 characters.
-  * You can also use `(Fixes #123)`, `(Resolved #123)` or whatever that follows [Github's autolinked references docs](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls) as long as it fits.
 
 #### Body
 
