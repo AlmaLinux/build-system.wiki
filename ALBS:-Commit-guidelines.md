@@ -111,7 +111,7 @@ Added some missing AlmaLinux beta repositories
 We are adding missing AlmaLinux 8 RT repos for s390x and ppc64le
 Also, adding aarch64 NFV repos for AlmaLinux 9
 
-Resolves https://github.com/AlmaLinux/build-system/issues/80
+Resolves: https://github.com/AlmaLinux/build-system/issues/80
 ```
 
 #### A little bit about merge commits
