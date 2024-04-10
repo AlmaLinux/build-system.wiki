@@ -41,7 +41,7 @@ Further paragraphs come after blank lines.
   single space. Use a hanging indent.
 
 If want to add references to fixed or resolved issue(s), do it at the end
-- Fixes (or Resolves) https://github.com/AlmaLinux/build-system/issues/80
+- Fixes (or Resolves): https://github.com/AlmaLinux/build-system/issues/80
 ```
 
 Ideally, every commit message should look like this, but we try to be flexible enough.
